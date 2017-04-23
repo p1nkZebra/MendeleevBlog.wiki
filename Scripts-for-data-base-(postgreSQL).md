@@ -54,29 +54,35 @@ FK у нас получается такой:
 `CREATE SCHEMA IF NOT EXISTS JAVA_TASK;`
 
 ### 2. Создаем таблицу Пользователей. Для поля id указываем то, что это PRIMARY KEY.
-`CREATE TABLE IF NOT EXISTS JAVA_TASK.USER`
-`(`
-   `ID                      SERIAL         PRIMARY KEY     NOT NULL, `
-`FIRST_NAME              VARCHAR(32)                    NOT NULL, `
-   `LAST_NAME               VARCHAR(32),`
-   `LOGIN                   VARCHAR(10)                    NOT NULL,`
-   `PASSWORD                VARCHAR(15)                    NOT NULL`
-`);`
+```
+CREATE TABLE IF NOT EXISTS JAVA_TASK.USER
+(
+   ID                      SERIAL         PRIMARY KEY     NOT NULL, 
+   FIRST_NAME              VARCHAR(32)                    NOT NULL, 
+   LAST_NAME               VARCHAR(32),
+   LOGIN                   VARCHAR(10)                    NOT NULL,
+   PASSWORD                VARCHAR(15)                    NOT NULL
+);
+```
 
 ### 3. Создаем таблицу Публикаций. Для поля id указываем то, что это PRIMARY KEY.
-`CREATE TABLE IF NOT EXISTS JAVA_TASK.POST `
-`( `
-   `ID                      SERIAL          PRIMARY KEY    NOT NULL, `
-   `USER_ID                 INTEGER                        NOT NULL, `
-   `DATE_TIME               TIMESTAMP                      NOT NULL, `
-   `TITLE                   VARCHAR(100)                   NOT NULL, `
-   `PUBLICATION             VARCHAR(500)                   NOT NULL  `
-`);`
+```
+CREATE TABLE IF NOT EXISTS JAVA_TASK.POST 
+( 
+   ID                      SERIAL          PRIMARY KEY    NOT NULL, 
+   USER_ID                 INTEGER                        NOT NULL, 
+   DATE_TIME               TIMESTAMP                      NOT NULL, 
+   TITLE                   VARCHAR(100)                   NOT NULL, 
+   PUBLICATION             VARCHAR(500)                   NOT NULL  
+);
+```
 
 ### 4. Создаем внешний ключ для таблицы Публикаций.
 Для этого создаем запрос на изменение таблицы Post (`ALTER TABLE JAVA_TASK.POST`), указываем, что изменение будет состоять в добавлении ограничения с именем FK_USER (`ADD CONSTRAINT FK_USER`) и указываем в чем собственно будет состоять наше ограничение: внешний ключ для поля `USER_ID`, которое будет ссылаться на таблицу User и ее поле `ID` (`FOREIGN KEY (USER_ID) REFERENCES JAVA_TASK.USER (ID)`). В конце добавляем, что соответствие должно быть полным (`MATCH FULL`).
 Получаем следующий скрипт: 
-`ALTER TABLE JAVA_TASK.POST`
-`ADD CONSTRAINT FK_USER`
-`FOREIGN KEY (USER_ID) REFERENCES JAVA_TASK.USER (ID) MATCH FULL `
-`;`
+```
+ALTER TABLE JAVA_TASK.POST
+ADD CONSTRAINT FK_USER
+FOREIGN KEY (USER_ID) REFERENCES JAVA_TASK.USER (ID) MATCH FULL 
+;
+```
