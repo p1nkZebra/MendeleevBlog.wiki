@@ -14,11 +14,11 @@ public class UserDaoImpl implements UserDao {
 ```
 
 Рассмотрим два подхода к реализации запросов к БД:
-через бин `private SessionFactory sessionFactory;`
-через бин `private DataSource dataSource;`
+* через бин `private SessionFactory sessionFactory;`
+* через бин `private DataSource dataSource;`
     
 
-### Запросы к БД через `SessionFactory`
+### Запросы к БД через SessionFactory
 
 Для реализации запросов через SessionFactory подключаем соответствующий бин аннотацией `@Autowired`
 ```java
@@ -41,12 +41,12 @@ public class UserDaoImpl implements UserDao {
 
 
 ### Запросы к БД через DataSource
-Для реализации запросов через DataSource подключаем соответствующий бин аннотацией @Autowired
+Для реализации запросов через `DataSource` подключаем соответствующий бин аннотацией `@Autowired`
 ```java
     @Autowired
     private DataSource dataSource;
 ```
-Такой бин используется при составлении запросов на чистом SQL. При этом для их исполнения используется класс JdbcTemplate (java data base connection template), который автоматически через dataSource осуществляет подключение к БД и открытие транзакций.
+Такой бин используется при составлении запросов на чистом SQL. При этом для их исполнения используется класс `JdbcTemplate` (java data base connection template), который автоматически через `dataSource` осуществляет подключение к БД и открытие транзакций.
 
 Для примера рассмотрим метод поиска информации о пользователе по его имени и фамилии.
 ```java
